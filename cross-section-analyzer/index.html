@@ -1,1 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geomorphic Tools - Cross Section Analyzer</title>
 
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      line-height: 1.5;
+      background-color: #f5f7fa;
+    }
+
+    h1 {
+      color: #1f4e79;
+    }
+
+    .notice {
+      background-color: #fff3cd;
+      border: 1px solid #ffecb5;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 200px;
+      padding: 8px;
+      margin-top: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 250px;
+      font-family: Consolas, monospace;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #1f4e79;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #163a5c;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Geomorphic Tools</h1>
+
+<h2>Cross Section Analyzer (Version 1)</h2>
+
+<div class="notice">
+IMPORTANT: Enter station-elevation data from LEFT TO RIGHT while LOOKING DOWNSTREAM in the direction of flow.
+</div>
+
+<div class="section">
+
+  <h3>Station-Elevation Data</h3>
+
+  <p>Paste station and elevation values below. Example:</p>
+
+  <textarea id="crossSectionData">
+0,16.75
+5,15.82
+10,12.44
+15,9.85
+20,10.12
+25,13.50
+30,16.75
+  </textarea>
+
+</div>
+
+<div class="section">
+
+  <h3>Hydraulic Inputs</h3>
+
+  <label>Manning's n</label>
+  <input type="number" id="manning" value="0.045" step="0.001">
+
+  <label>Slope (ft/ft or m/m)</label>
+  <input type="number" id="slope" value="0.003" step="0.001">
+
+</div>
+
+<div class="section">
+
+  <h3>Output Settings</h3>
+
+  <label>Starting Water Surface Elevation</label>
+  <input type="number" id="startElev" value="16.75" step="0.01">
+
+  <label>Elevation Interval</label>
+  <input type="number" id="interval" value="1.0" step="0.01">
+
+  <label>Ending Water Surface Elevation</label>
+  <input type="number" id="endElev" value="25.75" step="0.01">
+
+</div>
+
+<button onclick="runAnalysis()">
+Run Analysis
+</button>
+
+<div id="result"></div>
+
+<script>
+function runAnalysis() {
+    document.getElementById("result").innerHTML =
+        "Version 1 interface is working. Hydraulic calculations will be added next.";
+}
+</script>
+
+</body>
+</html>
