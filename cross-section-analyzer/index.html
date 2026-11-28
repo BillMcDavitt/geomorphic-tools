@@ -144,11 +144,15 @@ Run Analysis
         Cross section graphics will appear here after analysis.
     </p>
 
-    <canvas id="plotArea"
-        width="800"
-        height="350"
-        style="border:1px solid #cccccc;
-               background:white;">
+<canvas id="plotArea"
+        width="1000"
+        height="500"
+        style="
+            border:1px solid #999;
+            background:white;
+            width:100%;
+            max-width:1000px;
+            height:500px;">
 </canvas>
   
 </div>
@@ -203,11 +207,8 @@ function runAnalysis() {
 }
 
 
-function drawCrossSection(
-    stations,
-    elevations
-) {
-
+function drawCrossSection(stations, elevations)
+{
     const canvas =
         document.getElementById("plotArea");
 
@@ -221,65 +222,184 @@ function drawCrossSection(
         canvas.height
     );
 
+    const leftMargin = 80;
+    const rightMargin = 30;
+    const topMargin = 30;
+    const bottomMargin = 60;
+
+    const plotWidth =
+        canvas.width - leftMargin - rightMargin;
+
+    const plotHeight =
+        canvas.height - topMargin - bottomMargin;
+
     const minStation =
         Math.min(...stations);
 
     const maxStation =
         Math.max(...stations);
 
-    const minElev =
+    const minElevation =
         Math.min(...elevations);
 
-    const maxElev =
+    const maxElevation =
         Math.max(...elevations);
 
-    const margin = 40;
+    // background
 
-    const plotWidth =
-        canvas.width - 2 * margin;
+    ctx.fillStyle = "#ffffff";
 
-    const plotHeight =
-        canvas.height - 2 * margin;
+    ctx.fillRect(
+        leftMargin,
+        topMargin,
+        plotWidth,
+        plotHeight
+    );
+
+    // major gridlines
+
+    ctx.strokeStyle = "#dddddd";
+    ctx.lineWidth = 1;
+
+    const xTicks = 10;
+    const yTicks = 10;
+
+    for(let i=0;i<=xTicks;i++)
+    {
+        const x =
+            leftMargin +
+            i * plotWidth / xTicks;
+
+        ctx.beginPath();
+
+        ctx.moveTo(x,topMargin);
+        ctx.lineTo(x,topMargin+plotHeight);
+
+        ctx.stroke();
+    }
+
+    for(let i=0;i<=yTicks;i++)
+    {
+        const y =
+            topMargin +
+            i * plotHeight / yTicks;
+
+        ctx.beginPath();
+
+        ctx.moveTo(leftMargin,y);
+        ctx.lineTo(leftMargin+plotWidth,y);
+
+        ctx.stroke();
+    }
+
+    // border
+
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 1.5;
+
+    ctx.strokeRect(
+        leftMargin,
+        topMargin,
+        plotWidth,
+        plotHeight
+    );
+
+    // axis labels
+
+    ctx.fillStyle = "#000";
+    ctx.font = "12px Arial";
+
+    for(let i=0;i<=xTicks;i++)
+    {
+        const value =
+            minStation +
+            i*(maxStation-minStation)/xTicks;
+
+        const x =
+            leftMargin +
+            i * plotWidth / xTicks;
+
+        ctx.fillText(
+            value.toFixed(0),
+            x-10,
+            canvas.height-20
+        );
+    }
+
+    for(let i=0;i<=yTicks;i++)
+    {
+        const value =
+            maxElevation -
+            i*(maxElevation-minElevation)/yTicks;
+
+        const y =
+            topMargin +
+            i * plotHeight / yTicks;
+
+        ctx.fillText(
+            value.toFixed(1),
+            15,
+            y+4
+        );
+    }
+
+    // cross section
 
     ctx.beginPath();
 
-    for (let i = 0; i < stations.length; i++) {
-
-        let x =
-            margin +
-            ((stations[i] - minStation) /
-            (maxStation - minStation))
+    for(let i=0;i<stations.length;i++)
+    {
+        const x =
+            leftMargin +
+            ((stations[i]-minStation) /
+            (maxStation-minStation))
             * plotWidth;
 
-        let y =
-            canvas.height -
-            margin -
-            ((elevations[i] - minElev) /
-            (maxElev - minElev))
+        const y =
+            topMargin +
+            (1 -
+            ((elevations[i]-minElevation) /
+            (maxElevation-minElevation)))
             * plotHeight;
 
-        if (i === 0)
-            ctx.moveTo(x, y);
+        if(i===0)
+            ctx.moveTo(x,y);
         else
-            ctx.lineTo(x, y);
+            ctx.lineTo(x,y);
     }
 
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "black";
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "red";
+
     ctx.stroke();
 
-    ctx.font = "14px Arial";
+    // title
+
+    ctx.fillStyle = "#000";
+    ctx.font = "bold 14px Arial";
 
     ctx.fillText(
-        "Station",
-        canvas.width/2 - 20,
-        canvas.height - 10
+        "Cross Section Profile",
+        canvas.width/2 - 70,
+        20
     );
+
+    // X axis title
+
+    ctx.font = "12px Arial";
+
+    ctx.fillText(
+        "Horizontal Position",
+        canvas.width/2 - 50,
+        canvas.height-5
+    );
+
+    // Y axis title
 
     ctx.save();
 
     ctx.translate(
-        15,
+        20,
         canvas.height/2
     );
 
@@ -292,6 +412,7 @@ function drawCrossSection(
     );
 
     ctx.restore();
+}
 
     ctx.strokeRect(
         margin,
